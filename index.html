@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Simulator - Computer Organization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="gradient-text">Algorithm Simulator</span>
+            </h1>
+            <p class="subtitle">Computer Organization &amp; Architecture</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Algorithm Selector -->
+            <div class="card algorithm-selector">
+                <h2 class="card-title">Select Algorithm</h2>
+                <div class="tabs">
+                    <button class="tab active" data-algorithm="booth">
+                        <span class="tab-icon">×</span>
+                        <span class="tab-label">Booth's Multiplication</span>
+                    </button>
+                    <button class="tab" data-algorithm="shift-add">
+                        <span class="tab-icon">+</span>
+                        <span class="tab-label">Shift-Add Multiplication</span>
+                    </button>
+                    <button class="tab" data-algorithm="restoring">
+                        <span class="tab-icon">÷</span>
+                        <span class="tab-label">Restoring Division</span>
+                    </button>
+                    <button class="tab" data-algorithm="non-restoring">
+                        <span class="tab-icon">÷</span>
+                        <span class="tab-label">Non-Restoring Division</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="card input-card">
+                <h2 class="card-title">Input Values</h2>
+                <p class="algorithm-description" id="algorithmDescription">Multiplies two signed binary numbers using Booth's algorithm</p>
+                
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label for="num1" class="form-label" id="label1">Multiplicand</label>
+                        <input type="number" id="num1" class="form-input" placeholder="Enter number" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="num2" class="form-label" id="label2">Multiplier</label>
+                        <input type="number" id="num2" class="form-input" placeholder="Enter number" step="1">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="calculateBtn">
+                        <span class="btn-text">Calculate</span>
+                        <span class="btn-ripple"></span>
+                    </button>
+                    <button class="btn btn-secondary" id="exampleBtn">
+                        <span class="btn-text">Load Example</span>
+                    </button>
+                    <button class="btn btn-outline" id="resetBtn">
+                        <span class="btn-text">Reset</span>
+                    </button>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-grid">
+                    <div class="card result-card decimal-card">
+                        <div class="result-header">
+                            <span class="result-icon">🔢</span>
+                            <h3 class="result-title">Decimal Result</h3>
+                        </div>
+                        <div class="result-value" id="decimalResult">0</div>
+                        <div class="result-label" id="decimalLabel">Result</div>
+                    </div>
+
+                    <div class="card result-card binary-card">
+                        <div class="result-header">
+                            <span class="result-icon">💻</span>
+                            <h3 class="result-title">Binary Result</h3>
+                        </div>
+                        <div class="result-value binary-value" id="binaryResult">0000 0000</div>
+                        <div class="result-label">Binary Representation</div>
+                    </div>
+                </div>
+
+                <div class="card steps-card">
+                    <div class="steps-header">
+                        <h3 class="card-title">Step-by-Step Execution</h3>
+                        <button class="copy-btn" id="copyBtn" title="Copy table">
+                            <span>📋 Copy</span>
+                        </button>
+                    </div>
+                    <div class="table-info">
+                        <span id="bitWidthInfo"></span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="steps-table" id="stepsTable">
+                            <thead id="tableHead"></thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Computer Organization &amp; Architecture Project © 2025</p>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
